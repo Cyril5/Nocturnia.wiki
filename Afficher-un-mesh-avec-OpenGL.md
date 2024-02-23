@@ -2,6 +2,8 @@ Class Mesh
 
 * Contient une matrice4 : ModelMatrix initié à 1.f (Matrice d'identité)
 * Structure Vertex
+* Liste (vector) de Vertex pour les vertices
+* Liste de nombre entier pour les indices
 
 ## Buffers 
 * Binder le VertexArrayObject (VAO)
@@ -22,6 +24,9 @@ struct Vertex
 }
 ```
 
+## Constructeur
+
+
 ## Init Model Matrix
 
 `this->position= glm::vec3(0.f);`
@@ -39,6 +44,7 @@ ModelMatrix = glm::scale(ModelMatrix, ...);
 
 
 ## Rendu
+* La méthode de rendu prend en paramètre une reférence "&" d'un programme shader (&Shader) 
 * Activer le programme de shader (shader->use)
 * Mettez à jour la matrice ModelMatrix avant de binder le VAO
 * Dessiner les vertices
