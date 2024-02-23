@@ -29,8 +29,17 @@ Class Mesh
 `ModelMatrix = glm::scale(ModelMatrix, ...);`
 
 
-## Dessin
-Dans la méthode Draw : activer le programme de shader puis Binder le VAO de cette classe Mesh
+## Rendu
+* Activer le programme de shader puis Binder le VAO de cette classe Mesh
+* Mettez à jour la matrice ModelMatrix avant de binder le VAO
+* Dessiner les élements avec glDrawElements(GL_TRIANGLES,indices.size(),GL_UNSIGNED_INT,0);
 
 ## Update Uniforms
+Appeler ceci dans la boucle de rendu :
+
 shader->setMat4fv(this->ModelMatrix,"ModelMatrix");
+
+## Destructeur
+Dans le destructeur supprimez le VAO, le VBO puis le EBO
+
+
