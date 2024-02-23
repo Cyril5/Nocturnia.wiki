@@ -3,7 +3,7 @@ Class Mesh
 * Contient une matrice4 : ModelMatrix initié à 1.f (Matrice d'identité)
 * Structure Vertex
 * Liste (vector) de Vertex pour les vertices
-* Liste de nombre entier pour les indices
+* Liste de GLuint pour les indices
 
 ## Buffers 
 * Binder le VertexArrayObject (VAO)
@@ -23,8 +23,31 @@ struct Vertex
   glm::vec3 normal;
 }
 ```
+## Vertex Shader
+```
+layout (location = 0) in vec3 vertex_position;
+layout (location = 1) in vec3 vertex_color;
+layout (location = 2) in vec2 vertex_texcoord;
+
+out vec3 vs_position;
+out vec3 vs_color;
+out vec2 vs_texcoord;
+
+void main()
+{
+   vs_position = vertex_position;
+   vs_color = vertex_color;
+   vs_texcoord = vec2(vertex_texcoord.x,vertex_texcoord.y * -1.f);
+   
+   gl_Position = vec4(vertex_position,1.f);
+}
+```
 
 ## Constructeur
+* Un tableau de structure de vertex
+* Initialiser le contenu des liste des vertices et les indices
+* Préparer le VAO
+* Initialiser la matrice ModelMatrix
 
 
 ## Init Model Matrix
