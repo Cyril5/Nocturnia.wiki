@@ -10,7 +10,7 @@ Référence : (https://youtu.be/1yOVQv7wPm4?list=PL6xSOsbVA1eYSZTKBxnoXYboy7wc4y
 ## Caméra
 Code à mettre avant l'utilisation du programme de shader :  glUseProgram(shaderProgram)
 ```
-glm::vec3 camPosition(0.f);
+glm::vec3 camPosition(0.f,0.f,2.f);
 glm::vec3 worldUp(0.f,1.f,0.f);
 glm::vec3 camFront(0.f,0.f,-1.f);
 glm::mat4 ViewMatrix(1.f); // Créer une matrice d'identité ViewMatrix
